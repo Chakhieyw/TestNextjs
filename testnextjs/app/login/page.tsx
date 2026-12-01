@@ -2,15 +2,12 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import Link from "next/link";
+import { verifyUser } from "../lib/auth";
 
 interface LoginForm {
   username: string;
   password: string;
 }
-
-// บัญชีทดลองสำหรับทดสอบ — TODO: เปลี่ยนเป็น API จริงภายหลัง
-const DEMO_USERNAME = "test123";
-const DEMO_PASSWORD = "test123";
 
 function LoginPage() {
   const [form, setForm] = useState<LoginForm>({ username: "", password: "" });
@@ -40,10 +37,7 @@ function LoginPage() {
       // TODO: เปลี่ยนเป็น endpoint จริงของคุณ (เช่น fetch("/api/login"))
       await new Promise((r) => setTimeout(r, 800)); // mock — จำลองยิง API
 
-      if (
-        form.username.trim() !== DEMO_USERNAME ||
-        form.password !== DEMO_PASSWORD
-      ) {
+      if (!verifyUser(form.username, form.password)) {
         throw new Error("Invalid email or password.");
       }
 
@@ -75,20 +69,19 @@ function LoginPage() {
         <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-violet-400/20 blur-3xl" />
 
-        <div className="relative flex items-center gap-3">
+        {/* <div className="relative flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-lg font-bold backdrop-blur">
             A
           </div>
           <span className="text-lg font-semibold tracking-wide">Acme Inc.</span>
-        </div>
+        </div> */}
 
         <div className="relative max-w-md">
           <h2 className="text-4xl font-bold leading-tight">
-            Welcome back to your workspace
+            Welcome to GmaeShop
           </h2>
           <p className="mt-4 text-blue-100">
-            Sign in to manage your projects, track progress, and collaborate
-            with your team — all in one place.
+            GmaeShop is a demo online store built with Next.js 13, Tailwind CSS
           </p>
 
           <ul className="mt-10 space-y-4 text-sm text-blue-50">
@@ -122,7 +115,9 @@ function LoginPage() {
       <section className="flex w-full items-center justify-center bg-gray-50 px-6 py-12 lg:w-1/2">
         <div className="w-full max-w-md">
           <div className="rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10">
-            <h1 className="text-2xl font-bold text-gray-900">Welcome to Project Management</h1>
+            <h1 className="text-2xl font-bold text-gray-900">
+              Welcome to GmaeShop
+            </h1>
             <p className="mt-1 text-sm text-gray-500">
               Sign in to your account to continue
             </p>

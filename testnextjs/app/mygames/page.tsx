@@ -1,11 +1,15 @@
 "use client";
 
-import Image from "next/image";
+import GameImage from "../components/GameImage";
 import Link from "next/link";
+import { useUserGames } from "../lib/games";
 import { useWallet } from "../lib/wallet";
 
 function MyGamesPage() {
   const wallet = useWallet();
+  const userGames = useUserGames();
+  // เกมที่ผู้ใช้ตั้งขายเองจะมีรูปของตัวเอง หาจากชื่อให้ใช้ในการ์ด
+  const imageByName = new Map(userGames.map((game) => [game.name, game.image]));
   // เอาเฉพาะชื่อสินค้าที่ซื้อแล้ว ตัดชื่อที่ซ้ำกันออก
   const ownedNames = [
     ...new Set(
@@ -40,11 +44,9 @@ function MyGamesPage() {
                 key={name}
                 className="overflow-hidden rounded-2xl bg-white shadow-md shadow-gray-200/60 transition hover:shadow-lg"
               >
-                <Image
-                  src="/valorant.jpg"
+                <GameImage
+                  src={imageByName.get(name) ?? ""}
                   alt={name}
-                  width={1200}
-                  height={675}
                   className="h-40 w-full object-cover"
                 />
                 <div className="flex items-center justify-between p-6">

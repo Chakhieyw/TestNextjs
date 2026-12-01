@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { isUserGame } from "./games";
 
 export type Transaction = {
   id: string;
@@ -104,7 +105,9 @@ export function purchase(product: { id: number; name: string; price: number }) {
   const owned = wallet.transactions.some(
     (tx) => tx.kind === "purchase" && tx.productId === product.id,
   );
-  if (owned || wallet.balance < product.price) return false;
+  // ผู้ที่วางขายเกมเองซื้อเกมตัวเองไม่ได้
+  const isSeller = isUserGame(product.id);
+  if (owned || isSeller || wallet.balance < product.price) return false;
 
   commit({
     balance: wallet.balance - product.price,
@@ -125,4 +128,26 @@ export function purchase(product: { id: number; name: string; price: number }) {
 
 export function formatMoney(amount: number) {
   return `$${amount.toFixed(2)}`;
+}
+
+// หักเงินสำหรับรายการที่ไม่ใช่การซื้อสินค้า เช่น เติมแต้มเกม
+export function spend(amount: number, label: string) {
+  const wallet = getSnapshot();
+  if (!Number.isFinite(amount) || amount <= 0 || wallet.balance < amount) {
+    return false;
+  }
+  commit({
+    balance: wallet.balance - amount,
+    transactions: [
+      {
+        id: crypto.randomUUID(),
+        kind: "purchase",
+        amount: -amount,
+        label,
+        at: Date.now(),
+      },
+      ...wallet.transactions,
+    ],
+  });
+  return true;
 }

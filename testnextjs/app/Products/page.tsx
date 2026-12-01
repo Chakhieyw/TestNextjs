@@ -15,6 +15,7 @@ async function getProducts(): Promise<Product[]> {
 import Image from "next/image";
 import BuyButton from "../components/BuyButton";
 import AddToCartButton from "../components/AddToCartButton";
+import UserGames from "../components/UserGames";
 
 async function ProductsPage() {
   const products = await getProducts();
@@ -55,6 +56,8 @@ async function ProductsPage() {
             </div>
           ))}
         </div>
+
+        <UserGames />
       </div>
     </main>
   );
