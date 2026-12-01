@@ -63,7 +63,7 @@ function LoginPage() {
   };
 
   return (
-    <main className="flex flex-1 bg-white">
+    <main className="flex flex-1 bg-white dark:bg-gray-900">
       {/* ===== แผงซ้าย: Brand (แสดงเฉพาะจอ lg ขึ้นไป) ===== */}
       <section className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-700 p-12 text-white lg:flex">
         <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
@@ -112,13 +112,13 @@ function LoginPage() {
       </section>
 
       {/* ===== แผงขวา: ฟอร์ม ===== */}
-      <section className="flex w-full items-center justify-center bg-gray-50 px-6 py-12 lg:w-1/2">
+      <section className="flex w-full items-center justify-center bg-gray-50 dark:bg-gray-950 px-6 py-12 lg:w-1/2">
         <div className="w-full max-w-md">
-          <div className="rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10">
-            <h1 className="text-2xl font-bold text-gray-900">
+          <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-xl shadow-gray-200/60 dark:shadow-gray-900/40 sm:p-10">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
               Welcome to GmaeShop
             </h1>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               Sign in to your account to continue
             </p>
 
@@ -126,14 +126,14 @@ function LoginPage() {
             <div className="mt-8 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="flex items-center justify-center gap-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 transition hover:bg-gray-50 dark:hover:bg-gray-800"
               >
                 <GoogleIcon />
                 Google
               </button>
               <button
                 type="button"
-                className="flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="flex items-center justify-center gap-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 transition hover:bg-gray-50 dark:hover:bg-gray-800"
               >
                 <GitHubIcon />
                 GitHub
@@ -142,11 +142,11 @@ function LoginPage() {
 
             {/* Divider */}
             <div className="my-6 flex items-center gap-4">
-              <div className="h-px flex-1 bg-gray-200" />
+              <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
               <span className="text-xs uppercase tracking-wider text-gray-400">
                 or continue with email
               </span>
-              <div className="h-px flex-1 bg-gray-200" />
+              <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -154,7 +154,7 @@ function LoginPage() {
               <div>
                 <label
                   htmlFor="username"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300"
                 >
                   Username
                 </label>
@@ -170,7 +170,7 @@ function LoginPage() {
                     placeholder="test123"
                     value={form.username}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-3 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                    className="w-full rounded-lg border border-gray-300 dark:border-gray-700 py-2.5 pl-10 pr-3 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                   />
                 </div>
               </div>
@@ -180,7 +180,7 @@ function LoginPage() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="password"
-                    className="block text-sm font-medium text-gray-700"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
                     Password
                   </label>
@@ -203,12 +203,12 @@ function LoginPage() {
                     placeholder="••••••••"
                     value={form.password}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-10 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                    className="w-full rounded-lg border border-gray-300 dark:border-gray-700 py-2.5 pl-10 pr-10 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition hover:text-gray-600"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 transition hover:text-gray-600 dark:hover:text-gray-300"
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
@@ -219,7 +219,7 @@ function LoginPage() {
               </div>
 
               {/* Remember me */}
-              <label className="flex items-center gap-2 text-sm text-gray-600">
+              <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                 <input
                   type="checkbox"
                   checked={remember}
@@ -230,7 +230,7 @@ function LoginPage() {
               </label>
 
               {error && (
-                <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600">
+                <p className="rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-sm text-red-600 dark:text-red-400">
                   {error}
                 </p>
               )}
@@ -250,7 +250,7 @@ function LoginPage() {
             </p>
           </div>
 
-          <p className="mt-6 text-center text-sm text-gray-500">
+          <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
             Don&apos;t have an account?{" "}
             <Link
               href="/register"

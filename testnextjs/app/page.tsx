@@ -59,7 +59,7 @@ function StatCard({
   accent: string;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-md shadow-gray-200/60">
+    <div className="flex items-center gap-4 rounded-2xl bg-white dark:bg-gray-900 p-5 shadow-md shadow-gray-200/60 dark:shadow-gray-900/40">
       <span
         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${accent}`}
       >
@@ -78,8 +78,8 @@ function StatCard({
         </svg>
       </span>
       <div>
-        <p className="text-sm text-gray-500">{label}</p>
-        <p className="mt-0.5 text-xl font-bold text-gray-900 tabular-nums">
+        <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+        <p className="mt-0.5 text-xl font-bold text-gray-900 dark:text-gray-100 tabular-nums">
           {value}
         </p>
       </div>
@@ -96,9 +96,9 @@ function QuickLinkCard({
   return (
     <Link
       href={href}
-      className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-md shadow-gray-200/60 transition hover:border-blue-200 hover:shadow-lg"
+      className="group rounded-2xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-md shadow-gray-200/60 dark:shadow-gray-900/40 transition hover:border-blue-200 dark:hover:border-blue-500/50 hover:shadow-lg"
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-500 transition group-hover:bg-blue-500 group-hover:text-white">
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-500 transition group-hover:bg-blue-500 group-hover:text-white">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -113,8 +113,8 @@ function QuickLinkCard({
           <path strokeLinecap="round" strokeLinejoin="round" d={iconPath} />
         </svg>
       </span>
-      <p className="mt-3 font-semibold text-gray-900">{label}</p>
-      <p className="mt-0.5 text-sm text-gray-500">{description}</p>
+      <p className="mt-3 font-semibold text-gray-900 dark:text-gray-100">{label}</p>
+      <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </Link>
   );
 }
@@ -134,13 +134,13 @@ function Dashboard() {
   const totalPoints = topUps.reduce((sum, topUp) => sum + topUp.points, 0);
 
   return (
-    <main className="flex-1 bg-gray-50 px-6 py-12">
+    <main className="flex-1 bg-gray-50 dark:bg-gray-950 px-6 py-12">
       <div className="mx-auto w-full max-w-5xl">
         {/* หัว Dashboard */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-            <p className="mt-1 text-sm text-gray-500">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Dashboard</h1>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               ภาพรวมร้านค้าของคุณ — เงิน ตะกร้า เกม และแต้มทั้งหมด
             </p>
           </div>
@@ -181,7 +181,7 @@ function Dashboard() {
         </div>
 
         {/* เมนูลัด */}
-        <h2 className="mt-10 text-lg font-semibold text-gray-900">ทางลัด</h2>
+        <h2 className="mt-10 text-lg font-semibold text-gray-900 dark:text-gray-100">ทางลัด</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {quickLinks.map((link) => (
             <QuickLinkCard key={link.href} {...link} />
@@ -189,12 +189,12 @@ function Dashboard() {
         </div>
 
         {/* ธุรกรรมล่าสุด */}
-        <h2 className="mt-10 text-lg font-semibold text-gray-900">
+        <h2 className="mt-10 text-lg font-semibold text-gray-900 dark:text-gray-100">
           ธุรกรรมล่าสุด
         </h2>
-        <div className="mt-4 rounded-2xl bg-white shadow-md shadow-gray-200/60">
+        <div className="mt-4 rounded-2xl bg-white dark:bg-gray-900 shadow-md shadow-gray-200/60 dark:shadow-gray-900/40">
           {wallet.transactions.length === 0 ? (
-            <p className="px-6 py-6 text-sm text-gray-500">
+            <p className="px-6 py-6 text-sm text-gray-500 dark:text-gray-400">
               ยังไม่มีรายการ — เริ่มด้วยการ{" "}
               <Link href="/topup" className="font-medium text-blue-500 hover:underline">
                 เติมเงิน
@@ -202,21 +202,21 @@ function Dashboard() {
               แล้วไปเลือกซื้อเกมได้เลย
             </p>
           ) : (
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-gray-100 dark:divide-gray-800">
               {wallet.transactions.slice(0, 5).map((tx) => (
                 <li
                   key={tx.id}
                   className="flex items-center justify-between gap-4 px-6 py-3.5"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">{tx.label}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="truncate font-medium text-gray-900 dark:text-gray-100">{tx.label}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
                       {new Date(tx.at).toLocaleString("th-TH")}
                     </p>
                   </div>
                   <span
                     className={`shrink-0 font-semibold tabular-nums ${
-                      tx.amount >= 0 ? "text-emerald-600" : "text-red-500"
+                      tx.amount >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
                     }`}
                   >
                     {tx.amount >= 0 ? "+" : "-"}
@@ -230,7 +230,7 @@ function Dashboard() {
 
         {/* เกมที่ผู้ใช้วางขาย */}
         {userGames.length > 0 && (
-          <p className="mt-6 text-sm text-gray-500">
+          <p className="mt-6 text-sm text-gray-500 dark:text-gray-400">
             คุณกำลังวางขาย {userGames.length} เกม —{" "}
             <Link href="/sell" className="font-medium text-blue-500 hover:underline">
               จัดการได้ที่หน้า Sell Game

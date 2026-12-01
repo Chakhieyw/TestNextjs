@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
@@ -21,9 +22,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // ธีมเพิ่ม/ลบ class dark บน <html> ก่อน hydrate จึงต้องปิดเตือน hydration ของแท็กนี้โดยเฉพาะ
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* ใส่ class dark ก่อนหน้าแสดงผล เพื่อไม่ให้จอกระพริบสว่างแวบเวลารีเฟรชในโหมดมืด
+            (Next 16 ห้าม inline <script> ตรง ๆ ต้องใช้ next/script + beforeInteractive) */}
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("pm-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}',
+          }}
+        />
         <Navbar />
         {children}
       </body>

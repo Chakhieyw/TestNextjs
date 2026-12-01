@@ -25,7 +25,7 @@ function BuyButton({ product }: BuyButtonProps) {
 
   if (owned) {
     return (
-      <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
+      <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -55,10 +55,10 @@ function BuyButton({ product }: BuyButtonProps) {
         ซื้อ · {formatMoney(product.price)}
       </button>
       {message && (
-        <p className="mt-2 text-sm font-medium text-emerald-600">{message}</p>
+        <p className="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400">{message}</p>
       )}
       {!canAfford && (
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
           ยอดเงินไม่พอ —{" "}
           <Link href="/topup" className="font-semibold text-blue-500 hover:underline">
             เติมเงิน

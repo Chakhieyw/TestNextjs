@@ -97,21 +97,21 @@ export default function SellPage() {
   };
 
   return (
-    <main className="flex flex-1 items-start justify-center gap-6 bg-gray-50 px-6 py-12">
+    <main className="flex flex-1 items-start justify-center gap-6 bg-gray-50 dark:bg-gray-950 px-6 py-12">
       <div className="w-full max-w-xl space-y-6">
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10"
+          className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-xl shadow-gray-200/60 dark:shadow-gray-900/40 sm:p-10"
         >
-          <h1 className="text-2xl font-bold text-gray-900">ขายเกม</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">ขายเกม</h1>
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             ตั้งเกมของคุณให้ปรากฏในหน้า Products
           </p>
 
           <div className="mt-6">
             <label
               htmlFor="name"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               ชื่อเกม
             </label>
@@ -122,14 +122,14 @@ export default function SellPage() {
               value={form.name}
               onChange={handleChange}
               placeholder="เช่น valorant id 04"
-              className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="mt-2 w-full rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
 
           <div className="mt-4">
             <label
               htmlFor="price"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               ราคา ($)
             </label>
@@ -142,14 +142,14 @@ export default function SellPage() {
               value={form.price}
               onChange={handleChange}
               placeholder="เช่น 1500"
-              className="mt-2 w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="mt-2 w-full rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
 
           <div className="mt-4">
             <label
               htmlFor="description"
-              className="text-sm font-medium text-gray-700"
+              className="text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               คำอธิบาย (ไม่บังคับ)
             </label>
@@ -160,12 +160,12 @@ export default function SellPage() {
               value={form.description}
               onChange={handleChange}
               placeholder="บอกผู้ซื้อว่าเกมนี้ดีอย่างไร"
-              className="mt-2 w-full resize-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="mt-2 w-full resize-none rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
 
           <div className="mt-4">
-            <label htmlFor="image" className="text-sm font-medium text-gray-700">
+            <label htmlFor="image" className="text-sm font-medium text-gray-700 dark:text-gray-300">
               รูปเกม (ไม่บังคับ)
             </label>
             <input
@@ -173,7 +173,7 @@ export default function SellPage() {
               type="file"
               accept="image/*"
               onChange={handleImageChange}
-              className="mt-2 w-full text-sm text-gray-500 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:font-semibold file:text-blue-600"
+              className="mt-2 w-full text-sm text-gray-500 dark:text-gray-400 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 dark:bg-blue-500/10 file:px-3 file:py-1.5 file:font-semibold file:text-blue-600"
             />
             {image ? (
               <div className="mt-3 flex items-center gap-3">
@@ -198,9 +198,9 @@ export default function SellPage() {
             )}
           </div>
 
-          {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+          {error && <p className="mt-4 text-sm text-red-600 dark:text-red-400">{error}</p>}
           {message && (
-            <p className="mt-4 text-sm font-medium text-emerald-600">{message}</p>
+            <p className="mt-4 text-sm font-medium text-emerald-600 dark:text-emerald-400">{message}</p>
           )}
 
           <button
@@ -211,20 +211,20 @@ export default function SellPage() {
           </button>
         </form>
 
-        <div className="rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10">
-          <h2 className="text-lg font-semibold text-gray-900">เกมที่คุณตั้งขาย</h2>
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-xl shadow-gray-200/60 dark:shadow-gray-900/40 sm:p-10">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">เกมที่คุณตั้งขาย</h2>
           {games.length === 0 ? (
-            <p className="mt-3 text-sm text-gray-500">ยังไม่มีเกมที่ตั้งขาย</p>
+            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">ยังไม่มีเกมที่ตั้งขาย</p>
           ) : (
-            <ul className="mt-3 divide-y divide-gray-100">
+            <ul className="mt-3 divide-y divide-gray-100 dark:divide-gray-800">
               {games.map((game) => (
                 <li
                   key={game.id}
                   className="flex items-center justify-between gap-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">{game.name}</p>
-                    <p className="text-sm text-gray-500">{formatMoney(game.price)}</p>
+                    <p className="truncate font-medium text-gray-900 dark:text-gray-100">{game.name}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{formatMoney(game.price)}</p>
                   </div>
                   <button
                     type="button"

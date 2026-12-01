@@ -44,16 +44,16 @@ function TopUpGamePage() {
   };
 
   return (
-    <main className="flex flex-1 items-start justify-center bg-gray-50 px-6 py-12">
-      <div className="w-full max-w-xl rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10">
-        <h1 className="text-2xl font-bold text-gray-900">เติมเกม</h1>
-        <p className="mt-1 text-sm text-gray-500">
+    <main className="flex flex-1 items-start justify-center bg-gray-50 dark:bg-gray-950 px-6 py-12">
+      <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-xl shadow-gray-200/60 dark:shadow-gray-900/40 sm:p-10">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">เติมเกม</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           ซื้อแต้มในเกมที่คุณซื้อไว้ โดยหักเงินจาก wallet
         </p>
 
         {ownedGames.length === 0 ? (
           <div className="mt-8 text-center">
-            <p className="text-gray-500">คุณยังไม่มีเกมที่ซื้อไว้ ต้องซื้อเกมก่อนจึงจะเติมแต้มได้</p>
+            <p className="text-gray-500 dark:text-gray-400">คุณยังไม่มีเกมที่ซื้อไว้ ต้องซื้อเกมก่อนจึงจะเติมแต้มได้</p>
             <Link
               href="/Products"
               className="mt-4 inline-block rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 px-4 py-2 font-semibold text-white shadow-md shadow-blue-500/25 transition hover:from-blue-600 hover:to-indigo-600"
@@ -63,7 +63,7 @@ function TopUpGamePage() {
           </div>
         ) : (
           <>
-            <label htmlFor="game" className="mt-6 block text-sm font-medium text-gray-700">
+            <label htmlFor="game" className="mt-6 block text-sm font-medium text-gray-700 dark:text-gray-300">
               เลือกเกม
             </label>
             <select
@@ -74,7 +74,7 @@ function TopUpGamePage() {
                 setMessage(null);
                 setError(null);
               }}
-              className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="mt-2 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             >
               {ownedGames.map((name) => (
                 <option key={name} value={name}>
@@ -94,23 +94,23 @@ function TopUpGamePage() {
               </div>
             </div>
 
-            <h2 className="mt-8 text-lg font-semibold text-gray-900">เลือกแพ็กเกจแต้ม</h2>
+            <h2 className="mt-8 text-lg font-semibold text-gray-900 dark:text-gray-100">เลือกแพ็กเกจแต้ม</h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {PACKAGES.map((pkg) => (
                 <button
                   key={pkg.points}
                   type="button"
                   onClick={() => handleTopUp(pkg.points, pkg.cost)}
-                  className="rounded-lg border border-gray-200 py-4 text-center transition hover:border-blue-300 hover:bg-blue-50/50 active:scale-95"
+                  className="rounded-lg border border-gray-200 dark:border-gray-800 py-4 text-center transition hover:border-blue-300 dark:hover:border-blue-500/60 hover:bg-blue-50/50 dark:hover:bg-blue-500/10 active:scale-95"
                 >
-                  <p className="text-lg font-bold text-gray-900 tabular-nums">{pkg.points} แต้ม</p>
-                  <p className="text-sm text-gray-500">{formatMoney(pkg.cost)}</p>
+                  <p className="text-lg font-bold text-gray-900 dark:text-gray-100 tabular-nums">{pkg.points} แต้ม</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{formatMoney(pkg.cost)}</p>
                 </button>
               ))}
             </div>
 
             {error && (
-              <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+              <p className="mt-4 rounded-lg bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400">
                 {error} —{" "}
                 <Link href="/topup" className="underline">
                   เติมเงิน
@@ -118,27 +118,27 @@ function TopUpGamePage() {
               </p>
             )}
             {message && (
-              <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+              <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                 {message}
               </p>
             )}
 
-            <h2 className="mt-8 text-lg font-semibold text-gray-900">ประวัติการเติมเกม</h2>
+            <h2 className="mt-8 text-lg font-semibold text-gray-900 dark:text-gray-100">ประวัติการเติมเกม</h2>
             {topUps.length === 0 ? (
-              <p className="mt-3 text-sm text-gray-500">ยังไม่มีรายการ</p>
+              <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">ยังไม่มีรายการ</p>
             ) : (
-              <ul className="mt-3 divide-y divide-gray-100">
+              <ul className="mt-3 divide-y divide-gray-100 dark:divide-gray-800">
                 {topUps.map((topUp) => (
                   <li key={topUp.id} className="flex items-center justify-between py-2.5">
                     <div>
-                      <p className="font-medium text-gray-900">
+                      <p className="font-medium text-gray-900 dark:text-gray-100">
                         {topUp.gameName} · {topUp.points} แต้ม
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
                         {new Date(topUp.at).toLocaleString("th-TH")}
                       </p>
                     </div>
-                    <span className="font-semibold text-red-500 tabular-nums">
+                    <span className="font-semibold text-red-500 dark:text-red-400 tabular-nums">
                       -{formatMoney(topUp.cost)}
                     </span>
                   </li>

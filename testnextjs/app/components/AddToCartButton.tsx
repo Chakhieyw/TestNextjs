@@ -36,7 +36,7 @@ function AddToCartButton({ product }: AddToCartButtonProps) {
         Add to Cart
       </button>
       {justAdded && (
-        <p className="mt-2 text-sm font-medium text-emerald-600">
+        <p className="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400">
           ในตะกร้าแล้ว {inCart > 1 && `(${inCart} ชิ้น)`}
         </p>
       )}

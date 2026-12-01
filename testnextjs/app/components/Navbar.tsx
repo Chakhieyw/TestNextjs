@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useCart } from "../lib/cart";
+import ThemeToggle from "./ThemeToggle";
 
 function hasSessionCookie() {
   return document.cookie
@@ -43,7 +44,7 @@ function NavLink({ href, label, iconPath, badge = 0 }: NavLinkProps) {
       </svg>
       {label}
       {badge > 0 && (
-        <span className="rounded-full bg-blue-500 px-1.5 text-xs font-bold leading-5 text-white tabular-nums">
+        <span className="rounded-full bg-blue-50 dark:bg-blue-500/100 px-1.5 text-xs font-bold leading-5 text-white tabular-nums">
           {badge}
         </span>
       )}
@@ -140,7 +141,8 @@ function Navbar() {
             iconPath="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
           />
         </li>
-        <li className="ml-auto">
+        <li className="ml-auto flex items-center gap-3">
+          <ThemeToggle />
           {loggedIn ? (
             <button
               type="button"

@@ -29,10 +29,10 @@ function TopUpPage() {
   };
 
   return (
-    <main className="flex flex-1 items-start justify-center bg-gray-50 px-6 py-12">
-      <div className="w-full max-w-xl rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10">
-        <h1 className="text-2xl font-bold text-gray-900">เติมเงิน</h1>
-        <p className="mt-1 text-sm text-gray-500">ยอดเงินที่ใช้ซื้อสินค้าได้</p>
+    <main className="flex flex-1 items-start justify-center bg-gray-50 dark:bg-gray-950 px-6 py-12">
+      <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-xl shadow-gray-200/60 dark:shadow-gray-900/40 sm:p-10">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">เติมเงิน</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">ยอดเงินที่ใช้ซื้อสินค้าได้</p>
 
         <div className="mt-6 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 p-6 text-white">
           <p className="text-sm opacity-80">ยอดเงินปัจจุบัน</p>
@@ -41,7 +41,7 @@ function TopUpPage() {
           </p>
         </div>
 
-        <h2 className="mt-8 text-lg font-semibold text-gray-900">
+        <h2 className="mt-8 text-lg font-semibold text-gray-900 dark:text-gray-100">
           เลือกจำนวนเงิน
         </h2>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -50,7 +50,7 @@ function TopUpPage() {
               key={amount}
               type="button"
               onClick={() => handleTopUp(amount)}
-              className="rounded-lg border border-gray-200 py-3 font-semibold text-gray-900 transition hover:border-blue-300 hover:bg-blue-50/50 active:scale-95"
+              className="rounded-lg border border-gray-200 dark:border-gray-800 py-3 font-semibold text-gray-900 dark:text-gray-100 transition hover:border-blue-300 dark:hover:border-blue-500/60 hover:bg-blue-50/50 dark:hover:bg-blue-500/10 active:scale-95"
             >
               {formatMoney(amount)}
             </button>
@@ -60,7 +60,7 @@ function TopUpPage() {
         <form onSubmit={handleCustomSubmit} className="mt-4">
           <label
             htmlFor="custom-amount"
-            className="text-sm font-medium text-gray-700"
+            className="text-sm font-medium text-gray-700 dark:text-gray-300"
           >
             หรือกรอกจำนวนเอง
           </label>
@@ -73,7 +73,7 @@ function TopUpPage() {
               placeholder="เช่น 250"
               value={customAmount}
               onChange={(event) => setCustomAmount(event.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             />
             <button
               type="submit"
@@ -82,35 +82,35 @@ function TopUpPage() {
               เติมเงิน
             </button>
           </div>
-          {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+          {error && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
           {lastTopUp !== null && (
-            <p className="mt-2 text-sm font-medium text-emerald-600">
+            <p className="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400">
               เติมเงิน {formatMoney(lastTopUp)} สำเร็จ
             </p>
           )}
         </form>
 
-        <h2 className="mt-8 text-lg font-semibold text-gray-900">
+        <h2 className="mt-8 text-lg font-semibold text-gray-900 dark:text-gray-100">
           ประวัติการทำรายการ
         </h2>
         {wallet.transactions.length === 0 ? (
-          <p className="mt-3 text-sm text-gray-500">ยังไม่มีรายการ</p>
+          <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">ยังไม่มีรายการ</p>
         ) : (
-          <ul className="mt-3 divide-y divide-gray-100">
+          <ul className="mt-3 divide-y divide-gray-100 dark:divide-gray-800">
             {wallet.transactions.map((tx) => (
               <li
                 key={tx.id}
                 className="flex items-center justify-between py-2.5"
               >
                 <div>
-                  <p className="font-medium text-gray-900">{tx.label}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="font-medium text-gray-900 dark:text-gray-100">{tx.label}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     {new Date(tx.at).toLocaleString("th-TH")}
                   </p>
                 </div>
                 <span
                   className={`font-semibold tabular-nums ${
-                    tx.amount > 0 ? "text-emerald-600" : "text-red-500"
+                    tx.amount > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
                   }`}
                 >
                   {tx.amount > 0 ? "+" : "-"}

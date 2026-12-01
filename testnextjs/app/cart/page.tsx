@@ -45,17 +45,17 @@ function CartPage() {
   };
 
   return (
-    <main className="flex flex-1 items-start justify-center bg-gray-50 px-6 py-12">
-      <div className="w-full max-w-2xl rounded-2xl bg-white p-8 shadow-xl shadow-gray-200/60 sm:p-10">
-        <h1 className="text-2xl font-bold text-gray-900">ตะกร้าสินค้า</h1>
+    <main className="flex flex-1 items-start justify-center bg-gray-50 dark:bg-gray-950 px-6 py-12">
+      <div className="w-full max-w-2xl rounded-2xl bg-white dark:bg-gray-900 p-8 shadow-xl shadow-gray-200/60 dark:shadow-gray-900/40 sm:p-10">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">ตะกร้าสินค้า</h1>
 
         {message && (
-          <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
+          <p className="mt-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-400">
             {message}
           </p>
         )}
         {error && (
-          <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+          <p className="mt-4 rounded-lg bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400">
             {error} —{" "}
             <Link href="/topup" className="underline">
               เติมเงิน
@@ -65,7 +65,7 @@ function CartPage() {
 
         {cart.length === 0 ? (
           <div className="mt-8 text-center">
-            <p className="text-gray-500">ตะกร้ายังว่างเปล่า</p>
+            <p className="text-gray-500 dark:text-gray-400">ตะกร้ายังว่างเปล่า</p>
             <Link
               href="/Products"
               className="mt-4 inline-block rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 px-4 py-2 font-semibold text-white shadow-md shadow-blue-500/25 transition hover:from-blue-600 hover:to-indigo-600"
@@ -75,17 +75,17 @@ function CartPage() {
           </div>
         ) : (
           <>
-            <ul className="mt-6 divide-y divide-gray-100">
+            <ul className="mt-6 divide-y divide-gray-100 dark:divide-gray-800">
               {cart.map((item) => (
                 <CartRow key={item.productId} item={item} owned={ownedIds.has(item.productId)} />
               ))}
             </ul>
 
-            <div className="mt-6 flex flex-col gap-1 border-t border-gray-200 pt-4 text-right">
-              <p className="text-sm text-gray-500">
+            <div className="mt-6 flex flex-col gap-1 border-t border-gray-200 dark:border-gray-800 pt-4 text-right">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 ยอดเงินคงเหลือ {formatMoney(wallet.balance)}
               </p>
-              <p className="text-xl font-bold text-gray-900">
+              <p className="text-xl font-bold text-gray-900 dark:text-gray-100">
                 รวม {formatMoney(total)}
               </p>
             </div>
@@ -112,33 +112,33 @@ type CartRowProps = {
 function CartRow({ item, owned }: CartRowProps) {
   return (
     <li className="flex items-center gap-4 py-4">
-      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-gray-100">
+      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-gray-100 dark:bg-gray-800">
         <Image src="/valorant.jpg" alt="" width={96} height={96} className="h-full w-full object-cover" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-medium text-gray-900">{item.name}</p>
-        <p className="text-sm text-gray-500">{formatMoney(item.price)}</p>
+        <p className="truncate font-medium text-gray-900 dark:text-gray-100">{item.name}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{formatMoney(item.price)}</p>
       </div>
       {owned ? (
-        <span className="text-sm font-semibold text-emerald-600">ซื้อแล้ว</span>
+        <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">ซื้อแล้ว</span>
       ) : (
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setCartQty(item.productId, item.qty - 1)}
             aria-label="ลดจำนวน"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50/50"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 transition hover:border-blue-300 dark:hover:border-blue-500/60 hover:bg-blue-50/50 dark:hover:bg-blue-500/10"
           >
             −
           </button>
-          <span className="w-8 text-center font-semibold tabular-nums text-gray-900">
+          <span className="w-8 text-center font-semibold tabular-nums text-gray-900 dark:text-gray-100">
             {item.qty}
           </span>
           <button
             type="button"
             onClick={() => setCartQty(item.productId, item.qty + 1)}
             aria-label="เพิ่มจำนวน"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition hover:border-blue-300 hover:bg-blue-50/50"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 transition hover:border-blue-300 dark:hover:border-blue-500/60 hover:bg-blue-50/50 dark:hover:bg-blue-500/10"
           >
             +
           </button>
