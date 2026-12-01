@@ -40,7 +40,7 @@ async function ProductsPage() {
                 className="h-40 w-full object-cover"
               />
               <div className="p-6">
-                  {/* <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-500">
+                {/* <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 font-bold text-blue-500">
                     {product.id}
                   </div> */}
                 <h2 className="mt-4 text-lg font-semibold text-gray-900">
@@ -50,7 +50,7 @@ async function ProductsPage() {
                   ${product.price.toFixed(2)}
                 </p>
                 <AddToCartButton product={product} />
-                <BuyButton product={product} />
+                {/* <BuyButton product={product} /> */}
               </div>
             </div>
           ))}
